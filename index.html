@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriGuard AI — AI Crop Doctor & Climate Advisory</title>
+  <meta name="description" content="AI-powered crop health diagnosis and real-time weather-aware agricultural advisory for farmers and agronomists.">
+  
+  <!-- Typography Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span class="badge badge-pulse"><span class="pulse-dot"></span> LIVE CLIMATE ENGINE READY</span>
+      <span class="top-bar-text" id="i18n-topbar">Real-time micro-climate forecast & crop pathology decision support</span>
+      <div class="top-bar-right">
+        <!-- Language Switcher -->
+        <div class="lang-selector">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <select id="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            <path d="M16 13a4 4 0 0 1 4 4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">AgriGuard <span class="accent-text">AI</span></h1>
+          <p class="brand-subtitle" id="i18n-subtitle">AI-Powered Crop & Climate Advisory</p>
+        </div>
+      </div>
+
+      <!-- Quick Location / Weather Badge -->
+      <div class="header-status" id="header-status">
+        <div class="status-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="header-location-name">Detecting Location...</span>
+        </div>
+        <div class="status-chip weather-chip" id="header-weather-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span id="header-weather-temp">--°C</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="history-drawer-btn" class="btn btn-outline btn-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/></svg>
+          <span id="i18n-history-btn">History</span>
+          <span class="badge-count" id="history-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span id="i18n-hero-tag">Real-Time Field Agronomy Engine</span>
+        </div>
+        <h2 class="hero-title" id="i18n-hero-title">Turn Field Conditions Into <span class="highlight-gradient">Smarter Farm Decisions</span></h2>
+        <p class="hero-lead" id="i18n-hero-lead">Upload a crop leaf photo, share your location, and get an instant AI-powered crop health diagnosis coupled with a weather-aware treatment action plan.</p>
+        
+        <div class="hero-cta-group">
+          <a href="#input-section" class="btn btn-primary btn-lg btn-glow" id="i18n-hero-cta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 8 4 4-4 4"/></svg>
+            Analyze My Crop
+          </a>
+          <button id="demo-scroll-btn" class="btn btn-secondary btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Try Demo Sample Scans
+          </button>
+        </div>
+
+        <div class="hero-features">
+          <div class="feature-item">
+            <span class="feature-icon">🔍</span>
+            <span id="i18n-feat-1">AI Pathology Identification</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🌤️</span>
+            <span id="i18n-feat-2">Micro-Climate Forecast</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⏰</span>
+            <span id="i18n-feat-3">Optimal Action Window</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🛡️</span>
+            <span id="i18n-feat-4">Safe Treatment Plan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Demo Samples Selector -->
+  <section class="demo-samples-section">
+    <div class="container">
+      <div class="section-header">
+        <h3 class="section-title" id="i18n-demo-title">Instant Judge Demo Presets</h3>
+        <p class="section-subtitle" id="i18n-demo-subtitle">Click any sample crop case below to test the diagnostic and weather safety engine immediately:</p>
+      </div>
+
+      <div class="sample-cards-grid">
+        <div class="sample-card" data-preset="tomato">
+          <div class="sample-img-wrap">
+            <img src="assets/tomato_early_blight.png" alt="Tomato Early Blight Sample" class="sample-img" onerror="this.src='https://images.unsplash.com/photo-1592417817098-8f3d69188e7b?auto=format&fit=crop&w=400&q=80'">
+            <span class="sample-tag tag-danger">High Risk</span>
+          </div>
+          <div class="sample-info">
+            <span class="crop-name">Tomato</span>
+            <h4 class="disease-name">Early Blight</h4>
+            <p class="sample-desc">Brown concentric spots with yellow halos.</p>
+            <button class="btn btn-sm btn-ghost">Load Preset →</button>
+          </div>
+        </div>
+
+        <div class="sample-card" data-preset="rice">
+          <div class="sample-img-wrap">
+            <img src="assets/rice_leaf_blast.png" alt="Rice Leaf Blast Sample" class="sample-img" onerror="this.src='https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&w=400&q=80'">
+            <span class="sample-tag tag-warning">Medium Risk</span>
+          </div>
+          <div class="sample-info">
+            <span class="crop-name">Rice</span>
+            <h4 class="disease-name">Leaf Blast</h4>
+            <p class="sample-desc">Spindle lesions with grayish white center.</p>
+            <button class="btn btn-sm btn-ghost">Load Preset →</button>
+          </div>
+        </div>
+
+        <div class="sample-card" data-preset="wheat">
+          <div class="sample-img-wrap">
+            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=400&q=80" alt="Wheat Stripe Rust Sample" class="sample-img">
+            <span class="sample-tag tag-warning">Medium Risk</span>
+          </div>
+          <div class="sample-info">
+            <span class="crop-name">Wheat</span>
+            <h4 class="disease-name">Stripe Rust</h4>
+            <p class="sample-desc">Yellow-orange pustules in linear leaf stripes.</p>
+            <button class="btn btn-sm btn-ghost">Load Preset →</button>
+          </div>
+        </div>
+
+        <div class="sample-card" data-preset="maize">
+          <div class="sample-img-wrap">
+            <img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=400&q=80" alt="Corn Leaf Blight Sample" class="sample-img">
+            <span class="sample-tag tag-danger">High Risk</span>
+          </div>
+          <div class="sample-info">
+            <span class="crop-name">Corn / Maize</span>
+            <h4 class="disease-name">Northern Leaf Blight</h4>
+            <p class="sample-desc">Long grayish-green elliptical leaf lesions.</p>
+            <button class="btn btn-sm btn-ghost">Load Preset →</button>
+          </div>
+        </div>
+
+        <div class="sample-card" data-preset="healthy">
+          <div class="sample-img-wrap">
+            <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=400&q=80" alt="Healthy Cotton Leaf Sample" class="sample-img">
+            <span class="sample-tag tag-success">Healthy</span>
+          </div>
+          <div class="sample-info">
+            <span class="crop-name">Cotton / Plant</span>
+            <h4 class="disease-name">Healthy Foliage</h4>
+            <p class="sample-desc">Vibrant green leaf with no fungal/bacterial lesions.</p>
+            <button class="btn btn-sm btn-ghost">Load Preset →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Inputs Section -->
+  <section class="input-section" id="input-section">
+    <div class="container">
+      <div class="section-title-wrap text-center">
+        <span class="section-badge">FIELD DATA ENTRY</span>
+        <h2 class="section-title" id="i18n-input-heading">Provide Crop Leaf & Location Information</h2>
+        <p class="section-subtitle" id="i18n-input-subheading">Complete the 3 simple steps below to generate your advisory report.</p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1: Upload Leaf Photo -->
+        <div class="step-card" id="step-1-card">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <h3 class="step-title" id="i18n-step1-title">Upload Crop / Leaf Image</h3>
+          </div>
+          <p class="step-desc" id="i18n-step1-desc">Upload a clear photograph of the affected crop leaf or plant section.</p>
+
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept="image/*" class="file-input-hidden">
+            <input type="file" id="camera-input" accept="image/*" capture="environment" class="file-input-hidden">
+
+            <div class="dropzone-prompt" id="dropzone-prompt">
+              <div class="upload-icon-box">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              </div>
+              <p class="upload-main-text"><strong id="i18n-upload-main">Click or Drag Leaf Photo Here</strong></p>
+              <p class="upload-sub-text">Supports JPG, PNG, WEBP (Max 10MB)</p>
+              
+              <div class="upload-btn-group">
+                <button type="button" class="btn btn-outline btn-sm" id="browse-btn">
+                  📁 Browse Files
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="camera-btn">
+                  📷 Use Camera
+                </button>
+              </div>
+            </div>
+
+            <!-- Image Preview Box -->
+            <div class="image-preview-container hidden" id="preview-container">
+              <img id="image-preview" src="" alt="Crop Leaf Preview">
+              <div class="scanner-reticle">
+                <div class="reticle-corner top-left"></div>
+                <div class="reticle-corner top-right"></div>
+                <div class="reticle-corner bottom-left"></div>
+                <div class="reticle-corner bottom-right"></div>
+                <div class="scanner-line"></div>
+              </div>
+              <button type="button" class="btn-remove-image" id="remove-img-btn" title="Remove image">✕</button>
+              <div class="preview-badge" id="preview-filename">leaf_sample.jpg</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Location Input -->
+        <div class="step-card" id="step-2-card">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <h3 class="step-title" id="i18n-step2-title">Farmer Location & Climate</h3>
+          </div>
+          <p class="step-desc" id="i18n-step2-desc">Location is used to fetch live weather forecast & compute safe treatment timing.</p>
+
+          <div class="location-form">
+            <div class="form-group">
+              <label for="location-input" class="form-label" id="i18n-loc-label">Enter Village, City, or Region</label>
+              <div class="input-with-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <input type="text" id="location-input" class="form-control" placeholder="e.g. Guntur, AP or Hyderabad" value="Guntur, Andhra Pradesh">
+              </div>
+            </div>
+
+            <div class="location-divider"><span>OR</span></div>
+
+            <button type="button" class="btn btn-outline btn-block" id="geo-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+              <span id="i18n-geobtn">Use My Current Location (GPS)</span>
+            </button>
+
+            <!-- Detected Location Info Box -->
+            <div class="location-result-box" id="location-result-box">
+              <div class="loc-icon-wrap">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="loc-details">
+                <span class="loc-title" id="loc-display-name">Guntur, Andhra Pradesh</span>
+                <span class="loc-coords" id="loc-display-coords">Lat: 16.3067° N, Lon: 80.4365° E</span>
+              </div>
+              <span class="badge badge-success">Location Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Analyze Trigger -->
+        <div class="step-card step-card-cta" id="step-3-card">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <h3 class="step-title" id="i18n-step3-title">Run AI Agronomic Engine</h3>
+          </div>
+          <p class="step-desc" id="i18n-step3-desc">Combines leaf pathology computer vision with hourly weather safety forecasting.</p>
+
+          <div class="analyze-box">
+            <div class="analysis-check-list">
+              <div class="check-item"><span class="check-icon">✓</span> Leaf Lesion Analysis</div>
+              <div class="check-item"><span class="check-icon">✓</span> Plant Pathology Identification</div>
+              <div class="check-item"><span class="check-icon">✓</span> Rain & Wind Spray Safety Check</div>
+              <div class="check-item"><span class="check-icon">✓</span> Smart Action Window Calculation</div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-xl btn-block btn-pulse" id="analyze-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.21 1.21 0 0 0 1.72 0L21.64 5.36a1.21 1.21 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/></svg>
+              <span id="i18n-analyze-btn-text">Analyze Crop & Weather</span>
+            </button>
+
+            <p class="demo-fallback-note">💡 Includes automatic offline fallback mode with mock data if network API is unreachable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Scanner Processing Overlay / Modal -->
+  <div class="modal-overlay hidden" id="analysis-modal">
+    <div class="scanner-modal-card">
+      <div class="scanner-header">
+        <h3>AgriGuard AI Pathology & Climate Engine</h3>
+        <p>Synthesizing field parameters into agronomic recommendations...</p>
+      </div>
+
+      <!-- Radar Animation Container -->
+      <div class="radar-box">
+        <div class="radar-circle radar-1"></div>
+        <div class="radar-circle radar-2"></div>
+        <div class="radar-circle radar-3"></div>
+        <div class="radar-sweep"></div>
+        <div class="radar-center-icon">🌿</div>
+      </div>
+
+      <!-- Dynamic Progress Steps List -->
+      <div class="progress-steps-list">
+        <div class="p-step active" id="pstep-1">
+          <span class="p-spinner"></span>
+          <span class="p-text">1. Analyzing crop leaf visual symptoms and chlorosis spots...</span>
+        </div>
+        <div class="p-step" id="pstep-2">
+          <span class="p-spinner"></span>
+          <span class="p-text">2. Cross-referencing plant pathology database...</span>
+        </div>
+        <div class="p-step" id="pstep-3">
+          <span class="p-spinner"></span>
+          <span class="p-text">3. Fetching live micro-climate weather forecast...</span>
+        </div>
+        <div class="p-step" id="pstep-4">
+          <span class="p-spinner"></span>
+          <span class="p-text">4. Computing weather-aware spray safety window...</span>
+        </div>
+        <div class="p-step" id="pstep-5">
+          <span class="p-spinner"></span>
+          <span class="p-text">5. Finalizing actionable farmer advisory...</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="modal-progress-bar"></div>
+      </div>
+      <span class="progress-percent" id="modal-progress-text">0% Completed</span>
+    </div>
+  </div>
+
+  <!-- Results Dashboard Section -->
+  <section class="results-section hidden" id="results-section">
+    <div class="container">
+      
+      <!-- Top Alert Banner -->
+      <div class="alert-banner warning-banner" id="weather-alert-banner">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-content">
+          <h4 class="alert-title" id="alert-banner-title">Rain & Weather Alert</h4>
+          <p class="alert-desc" id="alert-banner-desc">Precipitation expected within 6 hours. High chance of fungicide wash-off. Avoid immediate spraying.</p>
+        </div>
+      </div>
+
+      <!-- PROMINENT SMART ACTION WINDOW CARD -->
+      <div class="card smart-action-card" id="smart-action-card">
+        <div class="smart-action-header">
+          <div class="smart-badge-wrap">
+            <span class="action-status-badge badge-warning" id="action-status-badge">
+              ⚠️ SPRAY ALERT: DO NOT SPRAY TODAY
+            </span>
+          </div>
+          <h3 class="smart-action-title">RECOMMENDED WEATHER-SAFE ACTION WINDOW</h3>
+        </div>
+
+        <div class="action-window-hero">
+          <div class="window-time-box">
+            <span class="window-label">BEST TIME TO ACT</span>
+            <h2 class="window-time-text" id="action-window-time">Tomorrow · 6:00 AM – 9:00 AM</h2>
+            <p class="window-subtext" id="action-window-subtext">Selected based on low rainfall probability, optimal humidity, and calm winds.</p>
+          </div>
+          
+          <div class="window-countdown-box">
+            <span class="countdown-label">Window Starts In</span>
+            <div class="countdown-val" id="action-countdown">19h 30m</div>
+            <span class="countdown-unit">Safe Application Window</span>
+          </div>
+        </div>
+
+        <!-- Weather Rationale Metrics Grid -->
+        <div class="rationale-grid">
+          <div class="rationale-card">
+            <div class="rat-icon">☔</div>
+            <div class="rat-info">
+              <span class="rat-label">Rain Risk</span>
+              <strong class="rat-value" id="rat-rain-val">Low (10%)</strong>
+              <span class="rat-sub" id="rat-rain-desc">No wash-off risk</span>
+            </div>
+          </div>
+
+          <div class="rationale-card">
+            <div class="rat-icon">💨</div>
+            <div class="rat-info">
+              <span class="rat-label">Wind Speed</span>
+              <strong class="rat-value" id="rat-wind-val">7 km/h (Calm)</strong>
+              <span class="rat-sub" id="rat-wind-desc">Minimal spray drift</span>
+            </div>
+          </div>
+
+          <div class="rationale-card">
+            <div class="rat-icon">💧</div>
+            <div class="rat-info">
+              <span class="rat-label">Relative Humidity</span>
+              <strong class="rat-value" id="rat-humidity-val">64% (Ideal)</strong>
+              <span class="rat-sub" id="rat-humidity-desc">Optimal leaf absorption</span>
+            </div>
+          </div>
+
+          <div class="rationale-card">
+            <div class="rat-icon">🌡️</div>
+            <div class="rat-info">
+              <span class="rat-label">Temperature</span>
+              <strong class="rat-value" id="rat-temp-val">24°C (Moderate)</strong>
+              <span class="rat-sub" id="rat-temp-desc">No heat evaporation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 24-Hour Spray Safety Forecast Timeline -->
+        <div class="hourly-timeline-wrap">
+          <h4 class="timeline-heading">Next 24-Hour Spray Safety Forecast</h4>
+          <div class="timeline-pills-row" id="timeline-pills-row">
+            <!-- Hourly Pills rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Results Grid -->
+      <div class="results-grid">
+        
+        <!-- Column 1: Disease Diagnosis -->
+        <div class="card card-diagnosis">
+          <div class="card-header">
+            <div class="header-icon-box bg-emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title">AI Crop Health Diagnosis</h3>
+              <p class="card-subtitle">Pathology analysis result</p>
+            </div>
+            <span class="risk-badge badge-danger" id="result-risk-badge">HIGH RISK</span>
+          </div>
+
+          <div class="diagnosis-body">
+            <div class="diagnosis-hero-box">
+              <div class="diag-meta">
+                <span class="crop-tag" id="res-crop-name">Tomato (Solanum lycopersicum)</span>
+                <h3 class="diag-disease-title" id="res-disease-name">Early Blight</h3>
+                <span class="scientific-name" id="res-scientific-name">Fungal: Alternaria solani</span>
+              </div>
+              <div class="confidence-circle-wrap">
+                <div class="confidence-val" id="res-confidence-val">94%</div>
+                <span class="confidence-lbl">AI Confidence</span>
+              </div>
+            </div>
+
+            <div class="symptom-section">
+              <h4 class="subcard-title">Detected Visible Symptoms:</h4>
+              <ul class="symptom-list" id="res-symptom-list">
+                <li><span class="sym-bullet"></span> Dark brown circular concentric target-like lesions on leaves.</li>
+                <li><span class="sym-bullet"></span> Chlorotic yellowing halo surrounding affected necrotic zones.</li>
+                <li><span class="sym-bullet"></span> Progressive leaf blighting starting from lower canopy upward.</li>
+              </ul>
+            </div>
+
+            <div class="pathology-note">
+              <strong>Pathogen Behavior:</strong> Spores thrive in high humidity (>80%) and temperatures between 20°C–28°C. Wind and rain splash spread spores quickly to surrounding plants.
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Treatment & Agronomic Plan -->
+        <div class="card card-treatment">
+          <div class="card-header">
+            <div class="header-icon-box bg-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3 class="card-title">Agronomic Treatment Plan</h3>
+              <p class="card-subtitle">Practical & safe farmer guidance</p>
+            </div>
+          </div>
+
+          <div class="treatment-body">
+            
+            <div class="treatment-block block-immediate">
+              <div class="block-title">
+                <span>⚡</span> Immediate Field Action
+              </div>
+              <p id="res-immediate-action">Manually prune and destroy severely blighted lower leaves immediately to stop spore multiplication. Sanitize pruning shears after each cut.</p>
+            </div>
+
+            <div class="treatment-block block-recommendation">
+              <div class="block-title">
+                <span>💊</span> Recommended Treatment Category
+              </div>
+              <div class="treatment-options" id="res-treatment-options">
+                <div class="tx-pill"><strong>Fungicide Option:</strong> Chlorothalonil 75% WP or Mancozeb 75% WP</div>
+                <div class="tx-pill bio-pill"><strong>Bio-Control Option:</strong> Trichoderma viride or Bacillus subtilis spray</div>
+              </div>
+            </div>
+
+            <div class="treatment-block block-guidance">
+              <div class="block-title">
+                <span>📋</span> Application Guidance & Safety
+              </div>
+              <ul class="guidance-list" id="res-guidance-list">
+                <li>Mix 2.0g – 2.5g fungicide per 1 Liter of clean water.</li>
+                <li>Ensure uniform coverage on both upper and lower leaf surfaces.</li>
+                <li>Wear protective face mask and gloves during application.</li>
+              </ul>
+            </div>
+
+            <div class="treatment-block block-prevention">
+              <div class="block-title">
+                <span>🌱</span> Preventive Measures & Irrigation
+              </div>
+              <p id="res-prevention-text">Avoid overhead sprinkler irrigation; switch to drip irrigation to keep leaf surfaces dry. Practice 3-year crop rotation with non-solanaceous crops.</p>
+            </div>
+
+            <div class="treatment-block block-avoid">
+              <div class="block-title warning-text">
+                <span>🚫</span> Things to Avoid
+              </div>
+              <p id="res-avoid-text">Do NOT apply high-nitrogen fertilizer during active disease outbreak as succulent new growth is more susceptible.</p>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- End Results Grid -->
+
+      <!-- Row 2: Weather Intelligence Detail Box -->
+      <div class="card weather-detail-card">
+        <div class="card-header">
+          <div class="header-icon-box bg-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </div>
+          <div>
+            <h3 class="card-title">Live Micro-Climate Intelligence</h3>
+            <p class="card-subtitle">Retrieved from Open-Meteo Weather API for location</p>
+          </div>
+          <span class="badge badge-outline" id="res-weather-loc-tag">Guntur, Andhra Pradesh</span>
+        </div>
+
+        <div class="weather-metrics-grid">
+          <div class="w-metric-card">
+            <span class="w-metric-label">Current Temp</span>
+            <div class="w-metric-value" id="w-curr-temp">28°C</div>
+            <span class="w-metric-sub">Feels like 30°C</span>
+          </div>
+
+          <div class="w-metric-card">
+            <span class="w-metric-label">Humidity</span>
+            <div class="w-metric-value" id="w-curr-humidity">78%</div>
+            <span class="w-metric-sub">High moisture level</span>
+          </div>
+
+          <div class="w-metric-card">
+            <span class="w-metric-label">Wind Speed</span>
+            <div class="w-metric-value" id="w-curr-wind">14 km/h</div>
+            <span class="w-metric-sub">Moderate breeze</span>
+          </div>
+
+          <div class="w-metric-card">
+            <span class="w-metric-label">Rain Probability</span>
+            <div class="w-metric-value" id="w-curr-rain">65%</div>
+            <span class="w-metric-sub">Rain expected today</span>
+          </div>
+
+          <div class="w-metric-card">
+            <span class="w-metric-label">Condition</span>
+            <div class="w-metric-value" id="w-curr-condition">Scattered Showers</div>
+            <span class="w-metric-sub">Precipitation likely</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="results-actions-bar">
+        <button class="btn btn-outline" id="print-advisory-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          Print / Save PDF Advisory
+        </button>
+
+        <button class="btn btn-primary" id="new-scan-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          Start New Crop Scan
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Advisory History Drawer -->
+  <div class="drawer-overlay hidden" id="history-drawer-overlay">
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <h3>Saved Advisory History</h3>
+        <button class="btn-close-drawer" id="close-drawer-btn">✕</button>
+      </div>
+      <p class="drawer-subtitle">Previous crop analyses saved in your browser local storage.</p>
+      
+      <div class="drawer-actions">
+        <button class="btn btn-sm btn-outline-danger" id="clear-history-btn">Clear All History</button>
+      </div>
+
+      <div class="history-items-list" id="history-items-list">
+        <!-- JS rendered history items -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="brand-text">
+          <h4 class="footer-logo">AgriGuard <span class="accent-text">AI</span></h4>
+          <p class="footer-desc">Empowering farmers with AI-driven crop pathology computer vision and climate resilience forecasting.</p>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <div class="footer-badge">
+          <span class="green-dot"></span> Offline Ready & API Demo Mode Enabled
+        </div>
+        <p class="disclaimer-text">AgriGuard AI is a decision support system. Always cross-reference advice with local agricultural extension officers before applying regulated chemical products.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
